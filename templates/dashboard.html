@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Welcome to MediCare Dashboard</h2>
+
+<p>Hello, {{ request.user.username }}!</p>
+
+<div class="row">
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-primary text-white p-3">
+            <h5>Total Doctors</h5>
+            <h2>{{ doctor_count }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-success text-white p-3">
+            <h5>Total Patients</h5>
+            <h2>{{ patient_count }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-warning text-dark p-3">
+            <h5>Appointments</h5>
+            <h2>{{ appointment_count }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-info text-white p-3">
+            <h5>Departments</h5>
+            <h2>{{ department_count }}</h2>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
