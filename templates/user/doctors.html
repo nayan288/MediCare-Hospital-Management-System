@@ -9,33 +9,43 @@
     {% for doctor in doctors %}
 
     <div class="col-md-4 mb-3">
+
         <div class="card p-3">
 
-            <h4>Dr. {{ doctor.user.username }}</h4>
+            <h4>Dr. {{ doctor }}</h4>
 
-            <p>Department: {{ doctor.department.name }}</p>
+            <p>Department: {{ doctor.department.department_name }}</p>
+
             <p>Specialization: {{ doctor.specialization }}</p>
-            <p>Qualification: {{ doctor.qualification }}</p>
+
+            <p>Qualification: {{ doctor.qualifications }}</p>
+
             <p>Experience: {{ doctor.experience }} Years</p>
+
             <p>Fees: ₹{{ doctor.consultation_fee }}</p>
 
             {% if doctor.availability %}
 
             <a href="{% url 'book_appointment' %}?doctor={{ doctor.pk }}" class="btn btn-primary">
+
                 Book Appointment
+
             </a>
 
             {% else %}
 
-            <p>Not Available</p>
+            <p class="text-danger">Not Available</p>
 
             {% endif %}
 
         </div>
+
     </div>
 
     {% empty %}
+
     <p>No doctors available.</p>
+
     {% endfor %}
 
 </div>

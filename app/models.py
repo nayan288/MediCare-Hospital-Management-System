@@ -13,6 +13,7 @@ class Department(models.Model):
         return self.department_name
 
 class Doctor(models.Model):
+    name = models.CharField(max_length=100, default='')
     doctor_id = models.AutoField(primary_key=True)
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     department = models.ForeignKey(Department, on_delete=models.CASCADE)
@@ -24,7 +25,7 @@ class Doctor(models.Model):
     availability = models.BooleanField(default=True)
 
     def __str__(self):
-        return self.user.username
+        return self.name
 
 
 class Patient(models.Model):
@@ -44,7 +45,7 @@ class Patient(models.Model):
         ('O+', 'O+'),
         ('O-', 'O-'),
     ]
-
+    name = models.CharField(max_length=100, default='')
     patient_id = models.AutoField(primary_key=True)
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     gender = models.CharField(max_length=10, choices=GENDER_CHOICES)
@@ -55,7 +56,7 @@ class Patient(models.Model):
     emergency_contact = models.CharField(max_length=10)
 
     def __str__(self):
-        return self.user.username
+        return self.name
 
 class Appointment(models.Model):
     STATUS_CHOICES = [

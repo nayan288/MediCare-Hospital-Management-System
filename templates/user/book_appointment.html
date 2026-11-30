@@ -18,12 +18,12 @@
 
         {% for doctor in doctors %}
 
-            <option value="{{ doctor.pk }}"
-                {% if selected_doctor == doctor.pk %}selected{% endif %}>
+        <option value="{{ doctor.pk }}"
+            {% if selected_doctor == doctor.pk %}selected{% endif %}>
 
-                {{ doctor.user.username }}
+            {{ doctor.user.username }}
 
-            </option>
+        </option>
 
         {% endfor %}
 
@@ -32,18 +32,13 @@
     <label>Date</label>
 
     <input type="date" name="date"
-           class="form-control mb-3"
-           min="{{ today|date:'Y-m-d' }}" required>
+           min="{{ today|date:'Y-m-d' }}"
+           class="form-control mb-3" required>
 
     <label>Time</label>
 
     <input type="time" name="time"
            class="form-control mb-3" required>
-
-    <label>Reason</label>
-
-    <textarea name="reason"
-              class="form-control mb-3" required></textarea>
 
     <button type="submit" class="btn btn-primary">
         Book Appointment

@@ -6,13 +6,19 @@
 
 {% for appointment in appointments %}
 
-<div class="card p-3 mb-3">
+<div class="card mb-3">
 
-    <p>Doctor: {{ appointment.doctor.user.username }}</p>
-    <p>Date: {{ appointment.date }}</p>
-    <p>Time: {{ appointment.time }}</p>
-    <p>Reason: {{ appointment.reason }}</p>
-    <p>Status: {{ appointment.get_status_display }}</p>
+    <div class="card-body">
+
+        <h5>Dr. {{ appointment.doctor.user.username }}</h5>
+
+        <p>Date: {{ appointment.appointment_date }}</p>
+
+        <p>Time: {{ appointment.appointment_time }}</p>
+
+        <p>Status: {{ appointment.get_status_display }}</p>
+
+    </div>
 
 </div>
 
@@ -21,5 +27,9 @@
 <p>No appointments found.</p>
 
 {% endfor %}
+
+<a href="{% url 'book_appointment' %}" class="btn btn-primary">
+    Book Appointment
+</a>
 
 {% endblock %}

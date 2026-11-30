@@ -416,13 +416,10 @@ def book_appointment(request):
     }
 
     try:
-
         context['selected_doctor'] = int(
             request.GET.get('doctor', '')
         )
-
     except (ValueError, TypeError):
-
         context['selected_doctor'] = None
 
     if request.method == "POST":
@@ -430,7 +427,6 @@ def book_appointment(request):
         doctor_id = request.POST.get('doctor')
         date = request.POST.get('date')
         time = request.POST.get('time')
-        reason = request.POST.get('reason')
 
         try:
 
@@ -451,28 +447,28 @@ def book_appointment(request):
             appointment = Appointment(
                 patient=patient,
                 doctor=doctor,
-                date=date,
-                time=time,
-                reason=reason
+                appointment_date=date,
+                appointment_time=time,
+                status='Pending'
             )
 
             appointment.full_clean()
 
-            if appointment.date < timezone.localdate():
+            if appointment.appointment_date < timezone.localdate():
 
                 context['error'] = 'Please select a valid date'
 
             elif (
-                appointment.date == timezone.localdate()
-                and appointment.time <= timezone.localtime().time()
+                appointment.appointment_date == timezone.localdate()
+                and appointment.appointment_time <= timezone.localtime().time()
             ):
 
                 context['error'] = 'Please select a future time'
 
             elif Appointment.objects.filter(
                 doctor=doctor,
-                date=appointment.date,
-                time=appointment.time
+                appointment_date=appointment.appointment_date,
+                appointment_time=appointment.appointment_time
             ).exclude(status__iexact='Cancelled').exists():
 
                 context['error'] = 'This time slot is already booked'
@@ -497,7 +493,6 @@ def book_appointment(request):
         context
     )
 
-
 # My Appointments
 
 @login_required(login_url='user_login')
@@ -505,7 +500,7 @@ def my_appointments(request):
 
     appointment_data = Appointment.objects.filter(
         patient__user=request.user
-    ).order_by('-date')
+    ).order_by('-appointment_date', '-appointment_time')
 
     return render(request, 'user/my_appointments.html', {
         'appointments': appointment_data

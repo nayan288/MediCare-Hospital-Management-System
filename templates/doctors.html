@@ -19,6 +19,7 @@
     <div>
         {% for doctor in doctors %}
         <div class="row g-0 border-bottom">
+            <div class="col p-2 text-break">{{ doctor.name }}</div>
             <div class="col p-2 text-break">{{ doctor.doctor_id }}</div>
             <div class="col p-2 text-break">{{ doctor.user.username }}</div>
             <div class="col p-2 text-break">{{ doctor.specialization }}</div>
