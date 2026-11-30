@@ -1,38 +1,37 @@
-
 {% extends 'base.html' %}
 
 {% block content %}
 
 <h2>Patient Details</h2>
 
-<table class="table table-bordered table-striped mt-3">
+<div class="border rounded mt-3 overflow-hidden">
 
-    <thead class="table-success">
-        <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Gender</th>
-            <th>Blood Group</th>
-            <th>Phone</th>
-        </tr>
-    </thead>
+    <div class="bg-success-subtle fw-bold">
+        <div class="row g-0 border-bottom">
+            <div class="col p-2 text-break">ID</div>
+            <div class="col p-2 text-break">Name</div>
+            <div class="col p-2 text-break">Gender</div>
+            <div class="col p-2 text-break">Blood Group</div>
+            <div class="col p-2 text-break">Phone</div>
+        </div>
+    </div>
 
-    <tbody>
+    <div>
         {% for patient in patients %}
-        <tr>
-            <td>{{ patient.patient_id }}</td>
-            <td>{{ patient.user.username }}</td>
-            <td>{{ patient.gender }}</td>
-            <td>{{ patient.blood_group }}</td>
-            <td>{{ patient.phone }}</td>
-        </tr>
+        <div class="row g-0 border-bottom">
+            <div class="col p-2 text-break">{{ patient.patient_id }}</div>
+            <div class="col p-2 text-break">{{ patient.user.username }}</div>
+            <div class="col p-2 text-break">{{ patient.gender }}</div>
+            <div class="col p-2 text-break">{{ patient.blood_group }}</div>
+            <div class="col p-2 text-break">{{ patient.phone }}</div>
+        </div>
         {% empty %}
-        <tr>
-            <td colspan="5">No patients available.</td>
-        </tr>
+        <div class="row g-0 border-bottom">
+            <div class="col-12 p-2">No patients available.</div>
+        </div>
         {% endfor %}
-    </tbody>
+    </div>
 
-</table>
+</div>
 
 {% endblock %}

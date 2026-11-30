@@ -1,0 +1,54 @@
+{% extends 'user/base.html' %}
+
+{% block content %}
+
+<h2>Book Appointment</h2>
+
+<p class="text-danger">{{ error }}</p>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <label>Doctor</label>
+
+    <select name="doctor" class="form-select mb-3" required>
+
+        <option value="">Select Doctor</option>
+
+        {% for doctor in doctors %}
+
+            <option value="{{ doctor.pk }}"
+                {% if selected_doctor == doctor.pk %}selected{% endif %}>
+
+                {{ doctor.user.username }}
+
+            </option>
+
+        {% endfor %}
+
+    </select>
+
+    <label>Date</label>
+
+    <input type="date" name="date"
+           class="form-control mb-3"
+           min="{{ today|date:'Y-m-d' }}" required>
+
+    <label>Time</label>
+
+    <input type="time" name="time"
+           class="form-control mb-3" required>
+
+    <label>Reason</label>
+
+    <textarea name="reason"
+              class="form-control mb-3" required></textarea>
+
+    <button type="submit" class="btn btn-primary">
+        Book Appointment
+    </button>
+
+</form>
+
+{% endblock %}

@@ -23,7 +23,17 @@
                 <a class="nav-link" href="{% url 'doctors' %}">Doctors</a>
                 <a class="nav-link" href="{% url 'patients' %}">Patients</a>
                 <a class="nav-link" href="{% url 'appointments' %}">Appointments</a>
-                <a class="nav-link" href="{% url 'logout' %}">Logout</a>
+                {% if request.user.is_authenticated %}
+
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+
+                    <button type="submit" class="btn btn-danger">
+                        Logout
+                    </button>
+                </form>
+
+                {% endif %}
             </div>
         </div>
     </nav>

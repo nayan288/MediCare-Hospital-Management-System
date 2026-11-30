@@ -1,0 +1,66 @@
+{% extends 'user/base.html' %}
+
+{% block content %}
+
+<h2>Patient Registration</h2>
+
+<p class="text-danger">{{ error }}</p>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <label>First Name</label>
+    <input type="text" name="first_name" class="form-control mb-3" required>
+
+    <label>Last Name</label>
+    <input type="text" name="last_name" class="form-control mb-3" required>
+
+    <label>Username</label>
+    <input type="text" name="username" class="form-control mb-3" required>
+
+    <label>Email</label>
+    <input type="email" name="email" class="form-control mb-3" required>
+
+    <label>Phone</label>
+    <input type="tel" name="phone" class="form-control mb-3" required>
+
+    <label>Date of Birth</label>
+    <input type="date" name="date_of_birth" class="form-control mb-3" required>
+
+    <label>Gender</label>
+    <select name="gender" class="form-select mb-3" required>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <label>Blood Group</label>
+    <select name="blood_group" class="form-select mb-3" required>
+        <option>A+</option>
+        <option>A-</option>
+        <option>B+</option>
+        <option>B-</option>
+        <option>AB+</option>
+        <option>AB-</option>
+        <option>O+</option>
+        <option>O-</option>
+    </select>
+
+    <label>Address</label>
+    <textarea name="address" class="form-control mb-3" required></textarea>
+
+    <label>Emergency Contact</label>
+    <input type="tel" name="emergency_contact" class="form-control mb-3" required>
+
+    <label>Password</label>
+    <input type="password" name="password" class="form-control mb-3" required>
+
+    <label>Confirm Password</label>
+    <input type="password" name="confirm_password" class="form-control mb-3" required>
+
+    <button class="btn btn-success">Register</button>
+
+</form>
+
+{% endblock %}

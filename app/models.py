@@ -137,7 +137,7 @@ class MedicalRecord(models.Model):
         return self.record_id
 
 
-class staff(models.Model):
+class Staff(models.Model):
     staff_id = models.AutoField(primary_key=True)
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     designation = models.CharField(max_length=60)
@@ -147,7 +147,7 @@ class staff(models.Model):
     joining_date = models.DateField()
 
     def __str__(self):
-        return self.staff_id
+        return self.designation
 
 class Room(models.Model):
     ROOM_TYPE_CHOICES = [

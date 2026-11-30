@@ -4,34 +4,34 @@
 
 <h2>Doctor Details</h2>
 
-<table class="table table-bordered table-striped mt-3">
+<div class="border rounded mt-3 overflow-hidden">
 
-    <thead class="table-primary">
-        <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Specialization</th>
-            <th>Qualification</th>
-            <th>Phone</th>
-        </tr>
-    </thead>
+    <div class="bg-primary-subtle fw-bold">
+        <div class="row g-0 border-bottom">
+            <div class="col p-2 text-break">ID</div>
+            <div class="col p-2 text-break">Name</div>
+            <div class="col p-2 text-break">Specialization</div>
+            <div class="col p-2 text-break">Qualification</div>
+            <div class="col p-2 text-break">Phone</div>
+        </div>
+    </div>
 
-    <tbody>
+    <div>
         {% for doctor in doctors %}
-        <tr>
-            <td>{{ doctor.doctor_id }}</td>
-            <td>{{ doctor.user.username }}</td>
-            <td>{{ doctor.specialization }}</td>
-            <td>{{ doctor.qualification }}</td>
-            <td>{{ doctor.phone }}</td>
-        </tr>
+        <div class="row g-0 border-bottom">
+            <div class="col p-2 text-break">{{ doctor.doctor_id }}</div>
+            <div class="col p-2 text-break">{{ doctor.user.username }}</div>
+            <div class="col p-2 text-break">{{ doctor.specialization }}</div>
+            <div class="col p-2 text-break">{{ doctor.qualification }}</div>
+            <div class="col p-2 text-break">{{ doctor.phone }}</div>
+        </div>
         {% empty %}
-        <tr>
-            <td colspan="5">No doctors available.</td>
-        </tr>
+        <div class="row g-0 border-bottom">
+            <div class="col-12 p-2">No doctors available.</div>
+        </div>
         {% endfor %}
-    </tbody>
+    </div>
 
-</table>
+</div>
 
 {% endblock %}

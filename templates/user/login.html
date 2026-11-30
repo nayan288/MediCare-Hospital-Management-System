@@ -1,0 +1,25 @@
+{% extends 'user/base.html' %}
+
+{% block content %}
+
+<h2>Login</h2>
+
+<p class="text-danger">{{ error }}</p>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <label>Username</label>
+    <input type="text" name="username" class="form-control mb-3" required>
+
+    <label>Password</label>
+    <input type="password" name="password" class="form-control mb-3" required>
+
+    <button class="btn btn-primary">Login</button>
+
+</form>
+
+<a href="{% url 'user_register' %}">Create Account</a>
+
+{% endblock %}

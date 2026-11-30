@@ -1,0 +1,17 @@
+{% extends 'user/base.html' %}
+
+{% block content %}
+
+<h1>Welcome to MediCare Hospital</h1>
+
+<p>Your Health, Our Priority.</p>
+
+<a href="{% url 'user_doctors' %}" class="btn btn-primary">
+    View Doctors
+</a>
+
+<a href="{% url 'book_appointment' %}" class="btn btn-success">
+    Book Appointment
+</a>
+
+{% endblock %}

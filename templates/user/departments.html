@@ -1,0 +1,21 @@
+{% extends 'user/base.html' %}
+
+{% block content %}
+
+<h2>Departments</h2>
+
+{% for department in departments %}
+
+<div class="card p-3 mb-3">
+
+    <h4>{{ department.name }}</h4>
+    <p>{{ department.description }}</p>
+    <p>Location: {{ department.location }}</p>
+
+</div>
+
+{% empty %}
+<p>No departments available.</p>
+{% endfor %}
+
+{% endblock %}

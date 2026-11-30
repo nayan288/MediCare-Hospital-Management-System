@@ -1,0 +1,25 @@
+{% extends 'user/base.html' %}
+
+{% block content %}
+
+<h2>My Appointments</h2>
+
+{% for appointment in appointments %}
+
+<div class="card p-3 mb-3">
+
+    <p>Doctor: {{ appointment.doctor.user.username }}</p>
+    <p>Date: {{ appointment.date }}</p>
+    <p>Time: {{ appointment.time }}</p>
+    <p>Reason: {{ appointment.reason }}</p>
+    <p>Status: {{ appointment.get_status_display }}</p>
+
+</div>
+
+{% empty %}
+
+<p>No appointments found.</p>
+
+{% endfor %}
+
+{% endblock %}

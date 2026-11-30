@@ -1,0 +1,32 @@
+{% extends 'user/base.html' %}
+
+{% block content %}
+
+<h2>My Profile</h2>
+
+<p>Username: {{ request.user.username }}</p>
+<p>Name: {{ request.user.get_full_name }}</p>
+<p>Email: {{ request.user.email }}</p>
+
+{% if patient %}
+
+<p>Phone: {{ patient.phone }}</p>
+<p>Gender: {{ patient.gender }}</p>
+<p>Blood Group: {{ patient.blood_group }}</p>
+<p>Address: {{ patient.address }}</p>
+
+{% endif %}
+
+<a href="{% url 'my_appointments' %}" class="btn btn-primary">
+    My Appointments
+</a>
+
+<a href="{% url 'my_prescriptions' %}" class="btn btn-success">
+    My Prescriptions
+</a>
+
+<a href="{% url 'my_payments' %}" class="btn btn-warning">
+    My Payments
+</a>
+
+{% endblock %}
