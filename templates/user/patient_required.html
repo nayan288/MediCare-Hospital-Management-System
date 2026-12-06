@@ -1,0 +1,4 @@
+{% extends 'user/base.html' %}
+{% block content %}
+<div class="panel auth"><div class="mb-4"><span class="eyebrow">MediCare</span><h1 class="section-title mt-2">Patient account required</h1><p class="muted"></p></div><p>Please sign out and log in with a registered patient account.</p><form method="post" action="{% url 'user_logout' %}">{% csrf_token %}<button class="btn btn-primary">Logout</button></form></div>
+{% endblock %}

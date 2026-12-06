@@ -1,38 +1,4 @@
 {% extends 'base.html' %}
-
 {% block content %}
-
-<h2>Doctor Details</h2>
-
-<div class="border rounded mt-3 overflow-hidden">
-
-    <div class="bg-primary-subtle fw-bold">
-        <div class="row g-0 border-bottom">
-            <div class="col p-2 text-break">ID</div>
-            <div class="col p-2 text-break">Name</div>
-            <div class="col p-2 text-break">Specialization</div>
-            <div class="col p-2 text-break">Qualification</div>
-            <div class="col p-2 text-break">Phone</div>
-        </div>
-    </div>
-
-    <div>
-        {% for doctor in doctors %}
-        <div class="row g-0 border-bottom">
-            <div class="col p-2 text-break">{{ doctor.name }}</div>
-            <div class="col p-2 text-break">{{ doctor.doctor_id }}</div>
-            <div class="col p-2 text-break">{{ doctor.user.username }}</div>
-            <div class="col p-2 text-break">{{ doctor.specialization }}</div>
-            <div class="col p-2 text-break">{{ doctor.qualification }}</div>
-            <div class="col p-2 text-break">{{ doctor.phone }}</div>
-        </div>
-        {% empty %}
-        <div class="row g-0 border-bottom">
-            <div class="col-12 p-2">No doctors available.</div>
-        </div>
-        {% endfor %}
-    </div>
-
-</div>
-
+<div class="mb-4"><span class="eyebrow">MediCare</span><h1 class="section-title mt-2">Meet our doctors</h1><p class="muted">Find the right specialist for your needs.</p></div><div class="row g-4">{% for doctor in doctors %}<div class="col-md-6 col-lg-4"><article class="panel lift h-100"><div class="d-flex justify-content-between align-items-start mb-3"><div class="avatar"><i class="bi bi-person-badge"></i></div>{% if doctor.availability %}<span class="pill">Available</span>{% else %}<span class="pill">Unavailable</span>{% endif %}</div><h4 class="fw-bold">Dr. {{ doctor }}</h4><p class="muted">{{ doctor.specialization }}</p><hr><p>Department: {{ doctor.department.department_name }}</p><p>Qualifications: {{ doctor.qualifications }}</p><p>Experience: {{ doctor.experience }} years</p><h5>₹{{ doctor.consultation_fee }}</h5></article></div>{% empty %}<p>No doctors found.</p>{% endfor %}</div>
 {% endblock %}

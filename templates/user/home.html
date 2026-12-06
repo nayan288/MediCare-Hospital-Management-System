@@ -1,17 +1,4 @@
 {% extends 'user/base.html' %}
-
 {% block content %}
-
-<h1>Welcome to MediCare Hospital</h1>
-
-<p>Your Health, Our Priority.</p>
-
-<a href="{% url 'user_doctors' %}" class="btn btn-primary">
-    View Doctors
-</a>
-
-<a href="{% url 'book_appointment' %}" class="btn btn-success">
-    Book Appointment
-</a>
-
+<section class="hero"><div class="row align-items-center g-4"><div class="col-lg-8"><span class="eyebrow">Your health, our priority</span><h1 class="my-3">Exceptional care.<br>Healthier lives.</h1><p class="lead muted">Find a specialist and manage your appointments in one place.</p><a class="btn btn-primary" href="{% url 'book_appointment' %}">Book appointment <i class="bi bi-arrow-right"></i></a> <a class="btn btn-outline-secondary" href="{% url 'user_doctors' %}">Explore doctors</a></div><div class="col-lg-4 hero-art" aria-hidden="true"><i class="bi bi-hospital"></i></div></div></section><div class="row g-3 mt-4"><div class="col-md-4"><div class="panel lift h-100"><div class="icon-tile mb-3"><i class="bi bi-person-heart"></i></div><h4>Expert doctors</h4><p class="muted mb-0">Explore our medical specialists.</p></div></div><div class="col-md-4"><div class="panel lift h-100"><div class="icon-tile mb-3"><i class="bi bi-calendar-check"></i></div><h4>Easy booking</h4><p class="muted mb-0">Choose a doctor and appointment time.</p></div></div><div class="col-md-4"><div class="panel lift h-100"><div class="icon-tile mb-3"><i class="bi bi-clipboard2-pulse"></i></div><h4>Patient portal</h4><p class="muted mb-0">Access your appointments and prescriptions.</p></div></div></div>
 {% endblock %}

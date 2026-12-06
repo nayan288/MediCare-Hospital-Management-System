@@ -1,44 +1,4 @@
-<!DOCTYPE html>
-<html>
-
-<head>
-    <title>MediCare Login</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-
-<body class="bg-light">
-
-    <div class="container mt-5">
-        <div class="card shadow p-4 mx-auto" style="max-width:400px;">
-
-            <h3 class="text-center text-primary">MediCare Login</h3>
-
-            {% if error %}
-            <div class="alert alert-danger">{{ error }}</div>
-            {% endif %}
-
-            <form method="POST">
-                {% csrf_token %}
-
-                <label>Username</label>
-                <input type="text" name="username" class="form-control mb-3" required>
-
-                <label>Password</label>
-                <input type="password" name="password" class="form-control mb-3" required>
-
-                <button class="btn btn-primary w-100">
-                    Login
-                </button>
-            </form>
-
-            <p class="text-center mt-3">
-                New user?
-                <a href="{% url 'register' %}">Register Here</a>
-            </p>
-
-        </div>
-    </div>
-
-</body>
-
-</html>
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth panel"><div class="mb-4"><span class="eyebrow">MediCare</span><h1 class="section-title mt-2">Administrator login</h1><p class="muted"></p></div>{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}<form method="post">{% csrf_token %}<label for="username">Username</label><input id="username" name="username" class="form-control mb-3" required><label for="password">Password</label><input id="password" type="password" name="password" class="form-control mb-4" required><button class="btn btn-primary w-100">Sign in</button></form></div>
+{% endblock %}

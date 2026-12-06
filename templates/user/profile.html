@@ -1,32 +1,4 @@
 {% extends 'user/base.html' %}
-
 {% block content %}
-
-<h2>My Profile</h2>
-
-<p>Username: {{ request.user.username }}</p>
-<p>Name: {{ request.user.get_full_name }}</p>
-<p>Email: {{ request.user.email }}</p>
-
-{% if patient %}
-
-<p>Phone: {{ patient.phone }}</p>
-<p>Gender: {{ patient.gender }}</p>
-<p>Blood Group: {{ patient.blood_group }}</p>
-<p>Address: {{ patient.address }}</p>
-
-{% endif %}
-
-<a href="{% url 'my_appointments' %}" class="btn btn-primary">
-    My Appointments
-</a>
-
-<a href="{% url 'my_prescriptions' %}" class="btn btn-success">
-    My Prescriptions
-</a>
-
-<a href="{% url 'my_payments' %}" class="btn btn-warning">
-    My Payments
-</a>
-
+<div class="mb-4"><span class="eyebrow">MediCare</span><h1 class="section-title mt-2">Patient profile</h1><p class="muted"></p></div><div class="panel"><div class="avatar mb-3"><i class="bi bi-person"></i></div><h3>{{ request.user.get_full_name|default:request.user.username }}</h3><p>{{ request.user.email }}</p>{% if patient %}<p>Phone: {{ patient.phone }}</p><p>Gender: {{ patient.gender }}</p><p>Blood group: {{ patient.blood_group }}</p><p>Address: {{ patient.address }}</p>{% else %}<p>No patient profile linked to this account.</p>{% endif %}<div class="d-flex flex-wrap gap-2"><a class="btn btn-primary" href="{% url 'my_appointments' %}">Appointments</a><a class="btn btn-primary" href="{% url 'my_prescriptions' %}">Prescriptions</a><a class="btn btn-primary" href="{% url 'my_payments' %}">Payments</a></div></div>
 {% endblock %}

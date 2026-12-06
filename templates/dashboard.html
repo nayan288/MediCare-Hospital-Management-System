@@ -1,41 +1,4 @@
 {% extends 'base.html' %}
-
 {% block content %}
-
-<h2 class="mb-4">Welcome to MediCare Dashboard</h2>
-
-<p>Hello, {{ request.user.username }}!</p>
-
-<div class="row">
-
-    <div class="col-md-3 mb-3">
-        <div class="card bg-primary text-white p-3">
-            <h5>Total Doctors</h5>
-            <h2>{{ doctor_count }}</h2>
-        </div>
-    </div>
-
-    <div class="col-md-3 mb-3">
-        <div class="card bg-success text-white p-3">
-            <h5>Total Patients</h5>
-            <h2>{{ patient_count }}</h2>
-        </div>
-    </div>
-
-    <div class="col-md-3 mb-3">
-        <div class="card bg-warning text-dark p-3">
-            <h5>Appointments</h5>
-            <h2>{{ appointment_count }}</h2>
-        </div>
-    </div>
-
-    <div class="col-md-3 mb-3">
-        <div class="card bg-info text-white p-3">
-            <h5>Departments</h5>
-            <h2>{{ department_count }}</h2>
-        </div>
-    </div>
-
-</div>
-
+<div class="mb-4"><span class="eyebrow">MediCare</span><h1 class="section-title mt-2">Hospital overview</h1><p class="muted">Administration dashboard</p></div><div class="row g-3"><div class="col-sm-6 col-lg-3"><div class="panel"><div class="icon-tile"><i class="bi bi-person-badge"></i></div><p class="muted mt-3">Doctors</p><div class="stat">{{ doctor_count }}</div></div></div><div class="col-sm-6 col-lg-3"><div class="panel"><div class="icon-tile"><i class="bi bi-people"></i></div><p class="muted mt-3">Patients</p><div class="stat">{{ patient_count }}</div></div></div><div class="col-sm-6 col-lg-3"><div class="panel"><div class="icon-tile"><i class="bi bi-calendar-check"></i></div><p class="muted mt-3">Appointments</p><div class="stat">{{ appointment_count }}</div></div></div><div class="col-sm-6 col-lg-3"><div class="panel"><div class="icon-tile"><i class="bi bi-hospital"></i></div><p class="muted mt-3">Departments</p><div class="stat">{{ department_count }}</div></div></div></div>
 {% endblock %}

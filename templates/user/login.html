@@ -1,25 +1,4 @@
 {% extends 'user/base.html' %}
-
 {% block content %}
-
-<h2>Login</h2>
-
-<p class="text-danger">{{ error }}</p>
-
-<form method="POST">
-
-    {% csrf_token %}
-
-    <label>Username</label>
-    <input type="text" name="username" class="form-control mb-3" required>
-
-    <label>Password</label>
-    <input type="password" name="password" class="form-control mb-3" required>
-
-    <button class="btn btn-primary">Login</button>
-
-</form>
-
-<a href="{% url 'user_register' %}">Create Account</a>
-
+<div class="auth panel"><div class="mb-4"><span class="eyebrow">MediCare</span><h1 class="section-title mt-2">Patient login</h1><p class="muted"></p></div>{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}<form method="post">{% csrf_token %}<label for="username">Username</label><input id="username" name="username" class="form-control mb-3" required><label for="password">Password</label><input id="password" type="password" name="password" class="form-control mb-4" required><button class="btn btn-primary w-100">Sign in</button></form></div>
 {% endblock %}

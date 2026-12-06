@@ -1,38 +1,4 @@
 {% extends 'base.html' %}
-
 {% block content %}
-
-<h2>Patient Details</h2>
-
-<div class="border rounded mt-3 overflow-hidden">
-
-    <div class="bg-success-subtle fw-bold">
-        <div class="row g-0 border-bottom">
-            <div class="col p-2 text-break">ID</div>
-            <div class="col p-2 text-break">Name</div>
-            <div class="col p-2 text-break">Gender</div>
-            <div class="col p-2 text-break">Blood Group</div>
-            <div class="col p-2 text-break">Phone</div>
-        </div>
-    </div>
-
-    <div>
-        {% for patient in patients %}
-        <div class="row g-0 border-bottom">
-            <div class="col p-2 text-break">{{ patient.name }}</div>
-            <div class="col p-2 text-break">{{ patient.patient_id }}</div>
-            <div class="col p-2 text-break">{{ patient.user.username }}</div>
-            <div class="col p-2 text-break">{{ patient.gender }}</div>
-            <div class="col p-2 text-break">{{ patient.blood_group }}</div>
-            <div class="col p-2 text-break">{{ patient.phone }}</div>
-        </div>
-        {% empty %}
-        <div class="row g-0 border-bottom">
-            <div class="col-12 p-2">No patients available.</div>
-        </div>
-        {% endfor %}
-    </div>
-
-</div>
-
+<div class="mb-4"><span class="eyebrow">MediCare</span><h1 class="section-title mt-2">Patients</h1><p class="muted"></p></div><div class="row g-3">{% for patient in patients %}<div class="col-md-6"><article class="panel"><h4>{{ patient.user.get_full_name|default:patient.user.username }}</h4><p>{{ patient.phone }}</p><p>{{ patient.gender }} · {{ patient.blood_group }}</p><p>{{ patient.address }}</p></article></div>{% empty %}<p>No patients found.</p>{% endfor %}</div>
 {% endblock %}

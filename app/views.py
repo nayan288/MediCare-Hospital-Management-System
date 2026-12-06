@@ -404,7 +404,7 @@ def book_appointment(request):
     ).first()
 
     if patient is None:
-        raise PermissionDenied
+        return render(request, 'user/patient_required.html')
 
     doctor_data = Doctor.objects.filter(
         availability=True
